@@ -1,0 +1,341 @@
+// Name = melat biruk
+// ID = UGR/37384/17
+// section = 1
+// group = 2
+// department = software engineering
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class StudentRegistrationForm extends JFrame implements ActionListener {
+
+    // Text Fields
+    JTextField txtName, txtId, txtDob, txtEmail, txtPhone, txtOther;
+    JPasswordField txtPassword;
+
+    // Gender
+    JRadioButton male, female;
+    ButtonGroup genderGroup;
+
+    // Department
+    JComboBox<String> departmentBox;
+
+    // Programming Skills
+    JCheckBox javaSkill, cppSkill, pythonSkill, jsSkill, otherSkill;
+
+    // Courses
+    JCheckBox ds, oop, dbs, os, web;
+
+    // Address
+    JTextArea addressArea;
+
+    // Buttons
+    JButton submitBtn, clearBtn, exitBtn;
+
+    public StudentRegistrationForm() {
+
+        setTitle("Student Registration Form");
+        setSize(850, 650);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        // Main Panel
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+
+        // ================= TOP PANEL =================
+        JPanel topPanel = new JPanel(new GridLayout(1, 2, 10, 10));
+
+        // ================= PERSONAL INFO PANEL =================
+        JPanel personalPanel = new JPanel(new GridLayout(7, 2, 5, 5));
+        personalPanel.setBorder(
+                BorderFactory.createTitledBorder("Personal Information"));
+
+        txtName = new JTextField();
+        txtId = new JTextField();
+        txtPassword = new JPasswordField();
+        txtDob = new JTextField();
+        txtEmail = new JTextField();
+        txtPhone = new JTextField();
+
+        male = new JRadioButton("Male");
+        female = new JRadioButton("Female");
+
+        genderGroup = new ButtonGroup();
+        genderGroup.add(male);
+        genderGroup.add(female);
+
+        JPanel genderPanel = new JPanel();
+        genderPanel.add(male);
+        genderPanel.add(female);
+
+        personalPanel.add(new JLabel("Full Name:"));
+        personalPanel.add(txtName);
+
+        personalPanel.add(new JLabel("Student ID:"));
+        personalPanel.add(txtId);
+
+        personalPanel.add(new JLabel("Password:"));
+        personalPanel.add(txtPassword);
+
+        personalPanel.add(new JLabel("Gender:"));
+        personalPanel.add(genderPanel);
+
+        personalPanel.add(new JLabel("Date of Birth:"));
+        personalPanel.add(txtDob);
+
+        personalPanel.add(new JLabel("Email:"));
+        personalPanel.add(txtEmail);
+
+        personalPanel.add(new JLabel("Phone:"));
+        personalPanel.add(txtPhone);
+
+        // ================= RIGHT PANEL =================
+        JPanel rightPanel = new JPanel(new BorderLayout(10, 10));
+
+        // Department Panel
+        JPanel deptPanel = new JPanel(new GridLayout(1, 2, 5, 5));
+        deptPanel.setBorder(BorderFactory.createTitledBorder("Department"));
+
+        String[] departments = {
+                "Computer Science",
+                "Software Engineering",
+                "Information Technology",
+                "Electrical Engineering"
+        };
+
+        departmentBox = new JComboBox<>(departments);
+
+        deptPanel.add(new JLabel("Select Department:"));
+        deptPanel.add(departmentBox);
+
+        // Skills Panel
+        JPanel skillPanel = new JPanel(new GridLayout(5, 1));
+        skillPanel.setBorder(
+                BorderFactory.createTitledBorder(
+                        "Programming Skills"));
+
+        javaSkill = new JCheckBox("Java");
+        cppSkill = new JCheckBox("C++");
+        pythonSkill = new JCheckBox("Python");
+        jsSkill = new JCheckBox("JavaScript");
+        otherSkill = new JCheckBox("Other");
+
+        txtOther = new JTextField();
+
+        skillPanel.add(javaSkill);
+        skillPanel.add(cppSkill);
+        skillPanel.add(pythonSkill);
+        skillPanel.add(jsSkill);
+
+        JPanel otherPanel = new JPanel(new BorderLayout());
+        otherPanel.add(otherSkill, BorderLayout.WEST);
+        otherPanel.add(txtOther, BorderLayout.CENTER);
+
+        skillPanel.add(otherPanel);
+
+        rightPanel.add(deptPanel, BorderLayout.NORTH);
+        rightPanel.add(skillPanel, BorderLayout.CENTER);
+
+        // Add top panels
+        topPanel.add(personalPanel);
+        topPanel.add(rightPanel);
+
+        // ================= CENTER PANEL =================
+        JPanel centerPanel = new JPanel(new GridLayout(1, 2, 10, 10));
+
+        // Course Panel
+        JPanel coursePanel = new JPanel(new GridLayout(5, 1));
+        coursePanel.setBorder(
+                BorderFactory.createTitledBorder("Course Selection"));
+
+        ds = new JCheckBox("Data Structures");
+        oop = new JCheckBox("Object Oriented Programming");
+        dbs = new JCheckBox("Database Systems");
+        os = new JCheckBox("Operating Systems");
+        web = new JCheckBox("Web Development");
+
+        coursePanel.add(ds);
+        coursePanel.add(oop);
+        coursePanel.add(dbs);
+        coursePanel.add(os);
+        coursePanel.add(web);
+
+        // Address Panel
+        JPanel addressPanel = new JPanel(new BorderLayout());
+        addressPanel.setBorder(
+                BorderFactory.createTitledBorder("Address"));
+
+        addressArea = new JTextArea(10, 20);
+
+        JScrollPane addressScroll =
+                new JScrollPane(addressArea);
+
+        addressPanel.add(addressScroll, BorderLayout.CENTER);
+
+        centerPanel.add(coursePanel);
+        centerPanel.add(addressPanel);
+
+        // ================= BUTTON PANEL =================
+        JPanel buttonPanel = new JPanel();
+
+        submitBtn = new JButton("Submit");
+        submitBtn.setBackground(Color.BLUE);
+        submitBtn.setForeground(Color.WHITE);
+
+        clearBtn = new JButton("Clear");
+        clearBtn.setBackground(Color.ORANGE);
+        clearBtn.setForeground(Color.WHITE);
+
+        exitBtn = new JButton("Exit");
+        exitBtn.setBackground(Color.RED);
+        exitBtn.setForeground(Color.WHITE);
+
+        // Better style
+        submitBtn.setFocusPainted(false);
+        clearBtn.setFocusPainted(false);
+        exitBtn.setFocusPainted(false);
+
+        submitBtn.setFont(new Font("Arial", Font.BOLD, 14));
+        clearBtn.setFont(new Font("Arial", Font.BOLD, 14));
+        exitBtn.setFont(new Font("Arial", Font.BOLD, 14));
+
+        // Add Action Listeners
+        submitBtn.addActionListener(this);
+        clearBtn.addActionListener(this);
+        exitBtn.addActionListener(this);
+
+        buttonPanel.add(submitBtn);
+        buttonPanel.add(clearBtn);
+        buttonPanel.add(exitBtn);
+
+        // ================= ADD TO FRAME =================
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+        mainPanel.add(centerPanel, BorderLayout.CENTER);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        add(mainPanel);
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        // ================= SUBMIT =================
+        if (e.getSource() == submitBtn) {
+
+            // Gender
+            String gender = "";
+
+            if (male.isSelected()) {
+                gender = "Male";
+            } else if (female.isSelected()) {
+                gender = "Female";
+            }
+
+            // Skills
+            String skills = "";
+
+            if (javaSkill.isSelected())
+                skills += "Java, ";
+
+            if (cppSkill.isSelected())
+                skills += "C++, ";
+
+            if (pythonSkill.isSelected())
+                skills += "Python, ";
+
+            if (jsSkill.isSelected())
+                skills += "JavaScript, ";
+
+            if (otherSkill.isSelected())
+                skills += txtOther.getText();
+
+            // Courses
+            StringBuilder courseText = new StringBuilder();
+
+            if (ds.isSelected())
+                courseText.append("Data Structures\n");
+
+            if (oop.isSelected())
+                courseText.append("Object Oriented Programming\n");
+
+            if (dbs.isSelected())
+                courseText.append("Database Systems\n");
+
+            if (os.isSelected())
+                courseText.append("Operating Systems\n");
+
+            if (web.isSelected())
+                courseText.append("Web Development\n");
+
+            // Final Output
+            String info =
+                    "Full Name: " + txtName.getText() + "\n" +
+                    "Student ID: " + txtId.getText() + "\n" +
+                    "Password: " +
+                    new String(txtPassword.getPassword()) + "\n" +
+                    "Gender: " + gender + "\n" +
+                    "Date of Birth: " + txtDob.getText() + "\n" +
+                    "Email: " + txtEmail.getText() + "\n" +
+                    "Phone: " + txtPhone.getText() + "\n" +
+                    "Department: " +
+                    departmentBox.getSelectedItem() + "\n" +
+                    "Programming Skills: " + skills + "\n\n" +
+                    "Courses:\n" + courseText + "\n" +
+                    "Address:\n" + addressArea.getText();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    info,
+                    "Student Information",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+
+        // ================= CLEAR =================
+        else if (e.getSource() == clearBtn) {
+
+            txtName.setText("");
+            txtId.setText("");
+            txtPassword.setText("");
+            txtDob.setText("");
+            txtEmail.setText("");
+            txtPhone.setText("");
+            txtOther.setText("");
+            addressArea.setText("");
+
+            genderGroup.clearSelection();
+
+            // Skills
+            javaSkill.setSelected(false);
+            cppSkill.setSelected(false);
+            pythonSkill.setSelected(false);
+            jsSkill.setSelected(false);
+            otherSkill.setSelected(false);
+
+            // Courses
+            ds.setSelected(false);
+            oop.setSelected(false);
+            dbs.setSelected(false);
+            os.setSelected(false);
+            web.setSelected(false);
+
+            departmentBox.setSelectedIndex(0);
+        }
+
+        // ================= EXIT =================
+        else if (e.getSource() == exitBtn) {
+            System.exit(0);
+        }
+    }
+
+    // ================= MAIN METHOD =================
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+            new StudentRegistrationForm();
+        });
+    }
+}
